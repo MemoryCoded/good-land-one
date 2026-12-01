@@ -43,9 +43,10 @@ function App() {
 
   return (
     <div
-      style={{ backgroundColor: isDark ? "#09090b" : "#fafafa" }}
       className={`min-h-screen font-sans transition-colors duration-500 ${
-        isDark ? "text-zinc-100" : "text-zinc-900"
+        isDark 
+          ? "bg-zinc-950 text-zinc-100" 
+          : "bg-zinc-50 text-zinc-900"
       }`}
     >
       <ManHeader title={activeTitle} date={activeDate} />
