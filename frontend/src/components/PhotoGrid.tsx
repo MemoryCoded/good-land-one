@@ -61,8 +61,33 @@ export function PhotoGrid({
         }
       }
     };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Ignore if typing in an input, textarea, or editable field
+      const target = e.target as HTMLElement;
+      if (
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.isContentEditable
+      ) {
+        return;
+      }
+
+      // Ignore browser tab shortcuts
+      if (e.ctrlKey || e.metaKey || e.altkey) return;
+      
+      
+      if (e.key === "1") zoomIn();
+      if (e.key === "2") zoomOut();
+    }
+    
     window.addEventListener("wheel", handleWheel, { passive: false });
-    return () => window.removeEventListener("wheel", handleWheel);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+       window.removeEventListener("wheel", handleWheel);
+       window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [zoomIn, zoomOut]);
 
   // 4. Group photos and Observer (Same as before)
