@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AdminContext } from "./AdminContext";
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
-  const [token, setToken] = useState<string | null>(
+  const [token, setToken] = useState<string | null>(() =>
     sessionStorage.getItem("admin_token"),
   );
 
